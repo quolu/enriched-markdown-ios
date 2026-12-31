@@ -22,6 +22,16 @@ final class MarkdownTextViewTests: XCTestCase {
         XCTAssertEqual(decorations.map(\.frame.width), [600, 600])
     }
 
+    func testTextContainerFollowsAResizeUIKitDoesNotForward() {
+        let textView = MarkdownTextView()
+        textView.frame = CGRect(x: 0, y: 0, width: 594, height: 200)
+        textView.layoutIfNeeded()
+        // The state measured after a hosted rotation: the view is narrow, the container still wide.
+        textView.textContainer.size.width = 938
+        textView.frame = CGRect(x: 0, y: 0, width: 594, height: 200)
+        XCTAssertEqual(textView.textContainer.size.width, 594)
+    }
+
     func testDefaultConfiguration() {
         let textView = MarkdownTextView()
 

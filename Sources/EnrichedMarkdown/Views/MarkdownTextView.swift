@@ -355,6 +355,19 @@ final class MarkdownTextView: UITextView, SelectionHandleTouchReporting {
         return UIAccessibility.convertToScreenCoordinates(union, in: self)
     }
 
+    // A rotation can resize a hosted text view without UIKit resizing its text container, which leaves
+    // lines wrapping, and block decorations drawing, at the old width.
+    override var frame: CGRect { didSet { syncTextContainerWidth() } }
+    override var bounds: CGRect { didSet { syncTextContainerWidth() } }
+
+    private func syncTextContainerWidth() {
+        let width = bounds.width - textContainerInset.left - textContainerInset.right
+        guard width > 0, textContainer.size.width != width else { return }
+        textContainer.size.width = width
+        setDecorationNeedsDisplay()
+        setNeedsLayout()
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         layoutDecorationView()
