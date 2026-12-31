@@ -13,6 +13,15 @@ final class MarkdownTextViewTests: XCTestCase {
         super.tearDown()
     }
 
+    func testDecorationsFollowBoundsWithoutALayoutPass() {
+        let textView = MarkdownTextView()
+        textView.frame = CGRect(x: 0, y: 0, width: 900, height: 200)
+        textView.layoutIfNeeded()
+        textView.bounds.size.width = 600
+        let decorations = textView.subviews.filter { $0 is MarkdownDecorationView }
+        XCTAssertEqual(decorations.map(\.frame.width), [600, 600])
+    }
+
     func testDefaultConfiguration() {
         let textView = MarkdownTextView()
 

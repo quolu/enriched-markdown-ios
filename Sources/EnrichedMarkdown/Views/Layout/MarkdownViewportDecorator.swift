@@ -105,6 +105,8 @@ final class MarkdownDecorationView: UIView {
         isUserInteractionEnabled = false
         backgroundColor = .clear
         contentMode = .redraw
+        // The owner's layoutSubviews is not guaranteed to run when its width changes (rotation inside a hosted cell).
+        autoresizingMask = [.flexibleWidth, .flexibleHeight]
     }
 
     @available(*, unavailable)
